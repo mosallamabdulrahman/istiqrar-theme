@@ -204,7 +204,7 @@ $why_page_defaults = [
         
         <div class="absolute -bottom-8 -left-4 lg:-left-8 w-28 h-28 border-[7px] border-emerald-100 rounded-2xl z-0 pointer-events-none"></div>
 
-        <div class="relative z-10 w-full max-w-lg rounded overflow-hidden shadow-xl bg-[#F4D03F]">
+        <div class="relative z-10 w-full max-w-lg rounded overflow-hidden shadow-xl">
           <img src="<?php echo esc_url($why_img); ?>" alt="<?php echo esc_attr($why_alt); ?>" class="h-auto w-full object-cover" loading="lazy" decoding="async">
         </div>
 

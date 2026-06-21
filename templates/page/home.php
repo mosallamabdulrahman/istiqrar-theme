@@ -146,13 +146,13 @@ $about_image_url = get_theme_mod(
 
 <main>
   <section class="bs-hero-pattern hero-section relative overflow-hidden bg-istiqrar-green">
-    <div class="pointer-events-none absolute right-12 top-4 h-24 w-24 rotate-45 rounded-2xl border-8 border-white/5"></div>
+    <div class="pointer-events-none absolute right-12 top-16 lg:top-4 h-24 w-24 rotate-45 rounded-2xl border-8 border-white/5"></div>
     <div class="bs-container flex min-w-0 items-center justify-between gap-5 max-900:flex-col max-900:items-start">
-      <div class="min-w-0 text-center lg:text-right px-8 max-900:text-right max-900:px-4">
+      <div class="min-w-0 lg:text-right px-8 max-900:text-right max-900:px-4">
         <span class="mb-3 sm:mb-6 inline-flex rounded-full bg-white/80 px-6 py-2 text-sm font-bold text-istiqrar-green"><?php echo esc_html(
           get_theme_mod("istiqrar_hero_badge", "الخبير الأول في دراسات الجدوى"),
         ); ?></span>
-        <h1 class="mx-auto max-w-4xl text-3xl font-bold leading-[50px] lg:leading-[70px] md:text-5xl lg:mx-0 text-white">
+        <h1 class="mx-auto max-w-4xl text-3xl font-bold !leading-[1.4em] lg:leading-[70px] md:text-5xl lg:mx-0 text-white">
           <?php echo esc_html(
             get_theme_mod("istiqrar_hero_title_1", "لا تخاطر "),
           ); ?>
@@ -162,7 +162,6 @@ $about_image_url = get_theme_mod(
           <?php echo esc_html(
             get_theme_mod("istiqrar_hero_title_2", ".. دعنا"),
           ); ?>
-          <br class="hidden md:block">
           <?php echo esc_html(
             get_theme_mod("istiqrar_hero_title_3", " ندرس مشروعك وفكرتك أولاً"),
           ); ?>
@@ -800,7 +799,7 @@ $about_image_url = get_theme_mod(
     </div>
   </section>
 
-  <section id="testimonials" class="scroll-mt-6 bg-istiqrar-body px-4 py-20" data-testimonials>
+    <section id="testimonials" class="scroll-mt-6 bg-istiqrar-body px-4 py-20">
     <div class="mx-auto bs-container">
       <div class="mx-auto mb-16 max-w-3xl text-center">
         <h2 class="mb-4 text-3xl font-bold leading-tight tracking-tight text-[#166534] font-almarai sm:text-4xl">
@@ -819,63 +818,51 @@ $about_image_url = get_theme_mod(
         </p>
       </div>
 
-      <div class="relative mx-auto max-w-3xl">
-        <!-- Navigation Arrows -->
-        <div class="absolute -left-4 top-1/2 z-20 -translate-y-1/2 max-lg:hidden">
-          <button class="grid h-12 w-12 place-items-center rounded-full bg-istiqrar-green text-white shadow-lg transition-all duration-300 hover:bg-istiqrar-greenDark hover:scale-110" type="button" data-review-prev aria-label="<?php esc_attr_e('الرأي السابق', 'istiqrar'); ?>">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-        </div>
-        <div class="absolute -right-4 top-1/2 z-20 -translate-y-1/2 max-lg:hidden">
-          <button class="grid h-12 w-12 place-items-center rounded-full bg-istiqrar-green text-white shadow-lg transition-all duration-300 hover:bg-istiqrar-greenDark hover:scale-110" type="button" data-review-next aria-label="<?php esc_attr_e('الرأي التالي', 'istiqrar'); ?>">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m15 18-6-6 6-6"/></svg>
-          </button>
-        </div>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <?php foreach ($testimonials as $testimonial): ?>
+          <article class="group relative flex flex-col justify-between rounded-2xl border-t-4 border-[#166534]/90 bg-white p-8 text-right shadow-lg transition-all duration-300 hover:scale-101 hover:shadow-xl sm:p-9 md:rounded-xl">
+            <div class="pointer-events-none text-emerald-100/80 transition-colors group-hover:text-emerald-200 mb-[6px]">
+              <svg class="h-12 w-12 transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>
+            </div>
 
-        <!-- Slides Container -->
-        <div class="relative min-h-[320px] overflow-hidden rounded-2xl bg-white p-8 shadow-lg border-t-4 border-[#166534]/90 sm:p-10" data-review-track>
-          <?php foreach ($testimonials as $index => $testimonial): ?>
-            <article class="feasibility-review-slide absolute inset-0 p-8 sm:p-10 <?php echo $index === 0 ? '' : 'hidden'; ?>" data-review-slide="<?php echo esc_attr($index); ?>" aria-hidden="<?php echo $index ? 'true' : 'false'; ?>">
-              <div class="pointer-events-none text-emerald-100/80 mb-2">
-                <svg class="h-10 w-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>
-              </div>
-
-              <p class="mb-6 text-base font-medium leading-8 text-slate-700 sm:text-lg">
-                " <?php echo esc_html($testimonial["opinion"]); ?>
+            <div class="mb-5">
+              <p class="text-[14px] font-medium !leading-5 text-slate-650 sm:text-sm">
+                “ <?php echo esc_html($testimonial['opinion']); ?>
               </p>
+            </div>
 
-              <div class="flex items-center gap-3">
-                <div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-slate-100 shadow-sm">
-                  <?php istiqrar_testimonial_flag_svg($testimonial['flag']); ?>
-                </div>
-                <div class="text-right">
-                  <h4 class="text-sm font-bold text-[#166534] font-almarai sm:text-base"><?php echo esc_html($testimonial["name"]); ?></h4>
-                  <span class="mt-1 block text-xs font-bold text-slate-400"><?php echo esc_html($testimonial["country"]); ?></span>
-                  <div class="mt-1 flex gap-0.5 text-istiqrar-yellow">
-                    <?php for ($star = 0; $star < 5; $star++) : ?>
-                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.93 5.94 6.56.95-4.75 4.63 1.12 6.54L12 17.48l-5.86 3.08 1.12-6.54-4.75-4.63 6.56-.95L12 2.5Z"/></svg>
-                    <?php endfor; ?>
-                  </div>
+            <div class="flex items-center gap-2">
+              <div class="">
+                <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-slate-100 shadow-sm">
+                  <?php if ($testimonial['flag'] === 'egypt'): ?>
+                    <svg class="h-full w-full object-cover" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">
+                      <rect width="30" height="6.6" fill="#da291c"/>
+                      <rect y="6.6" width="30" height="6.8" fill="#fff"/>
+                      <rect y="13.4" width="30" height="6.6" fill="#000"/>
+                      <path d="m14.5 9.5 1 0 .5 1-2 0Z" fill="#c39b25"/>
+                    </svg>
+                  <?php elseif ($testimonial['flag'] === 'saudi'): ?>
+                    <svg class="h-full w-full object-cover" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">
+                      <rect width="30" height="20" fill="#15803d"/>
+                      <path d="M8 12h14M15 9.5h2M13 8c1 0 3 0 4 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                  <?php else: ?>
+                    <svg class="h-full w-full object-cover" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">
+                      <rect x="7.5" width="22.5" height="6.6" fill="#00732f"/>
+                      <rect x="7.5" y="6.6" width="22.5" height="6.8" fill="#fff"/>
+                      <rect x="7.5" y="13.4" width="22.5" height="6.6" fill="#000"/>
+                      <rect width="7.5" height="20" fill="#da291c"/>
+                    </svg>
+                  <?php endif; ?>
                 </div>
               </div>
-            </article>
-          <?php endforeach; ?>
-        </div>
-
-        <!-- Mobile Navigation + Dots -->
-        <div class="mt-6 flex items-center justify-center gap-4">
-          <button class="grid h-10 w-10 place-items-center rounded-full bg-istiqrar-green text-white shadow transition hover:bg-istiqrar-greenDark lg:hidden" type="button" data-review-prev aria-label="<?php esc_attr_e('الرأي السابق', 'istiqrar'); ?>">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-          <div class="flex items-center gap-2" data-review-dots>
-            <?php foreach ($testimonials as $index => $testimonial) : ?>
-              <button class="h-2.5 rounded-full transition-all duration-300 <?php echo $index === 0 ? 'bg-istiqrar-green w-6' : 'bg-slate-300 w-2.5'; ?>" type="button" data-review-dot="<?php echo esc_attr($index); ?>" aria-label="<?php printf(esc_attr__('الرأي %d', 'istiqrar'), $index + 1); ?>"></button>
-            <?php endforeach; ?>
-          </div>
-          <button class="grid h-10 w-10 place-items-center rounded-full bg-istiqrar-green text-white shadow transition hover:bg-istiqrar-greenDark lg:hidden" type="button" data-review-next aria-label="<?php esc_attr_e('الرأي التالي', 'istiqrar'); ?>">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m15 18-6-6 6-6"/></svg>
-          </button>
-        </div>
+                            <div class="text-right">
+                <h4 class="text-sm font-bold text-[#166534] font-almarai sm:text-base"><?php echo esc_html($testimonial['name']); ?></h4>
+                <span class="mt-1 block text-[10px] font-bold text-slate-400 sm:text-xs"><?php echo esc_html($testimonial['country']); ?></span>
+              </div>
+            </div>
+          </article>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>

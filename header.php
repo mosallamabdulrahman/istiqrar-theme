@@ -38,7 +38,7 @@ $is_feasibility_archive_context = is_post_type_archive('feasibility-study') || i
           <?php istiqrar_svg('phone', 'h-4 w-4'); ?>
           <?php echo esc_html($phone); ?>
         </a>
-        <a class="hidden items-center gap-2 sm:flex" href="mailto:<?php echo esc_attr($email); ?>">
+        <a class="flex items-center gap-2" href="mailto:<?php echo esc_attr($email); ?>">
           <?php istiqrar_svg('mail', 'h-4 w-4'); ?>
           <?php echo esc_html($email); ?>
         </a>

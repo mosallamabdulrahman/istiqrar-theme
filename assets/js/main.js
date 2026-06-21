@@ -323,7 +323,9 @@
     });
 
     // 10. Contact Us Page Template dynamic animations
-    const contactFormPage = $('form[data-form-name="نموذج التواصل - صفحة تواصل معنا"]');
+    const contactFormPage = $(
+      'form[data-form-name="نموذج التواصل - صفحة تواصل معنا"]',
+    );
     if (contactFormPage) {
       contactFormPage.setAttribute("data-aos", "fade-left");
       const contactCardsContainer = contactFormPage.previousElementSibling;
@@ -354,7 +356,9 @@
     }
 
     // 12. Sidebars and widgets animations
-    $$("aside:not(#mobileMenu), .sidebar, .feasibility-widget, .widget").forEach((el, index) => {
+    $$(
+      "aside:not(#mobileMenu), .sidebar, .feasibility-widget, .widget",
+    ).forEach((el, index) => {
       if (!el.hasAttribute("data-aos")) {
         el.setAttribute("data-aos", "fade-up");
         el.setAttribute("data-aos-delay", `${(index % 3) * 100}`);
@@ -362,7 +366,9 @@
     });
 
     // 13. Generic site-wide containers/layouts
-    $$(".entry-content, .entry-content > *, .bs-container > section, .bs-card, main article").forEach((el) => {
+    $$(
+      ".entry-content, .entry-content > *, .bs-container > section, .bs-card, main article",
+    ).forEach((el) => {
       if (!el.hasAttribute("data-aos")) {
         el.setAttribute("data-aos", "fade-up");
       }
@@ -514,10 +520,82 @@
     const formWrap = $("#chatFormContainer");
     const inputWrap = $("#userInputWrapper");
     const closeBtn = $("#closeChatBtn");
+    const promoBubble = $("#chatPromoBubble");
+    const closePromoBtn = $("#closePromoBubble");
+    const promoContent = $("#promoBubbleContent");
 
     if (!chatBtn || !modal || !container || !window.istiqrar?.ajaxUrl) return;
 
     let step = 0;
+    let promoBubbleShown = false;
+    let promoBubbleClosed = false;
+
+    const playNotificationSound = () => {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(600, ctx.currentTime);
+        osc.frequency.setValueAtTime(900, ctx.currentTime + 0.08);
+
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {
+        console.warn("Audio playback blocked or failed:", e);
+      }
+    };
+
+    const showPromoBubble = () => {
+      if (
+        promoBubbleClosed ||
+        promoBubbleShown ||
+        !modal.classList.contains("opacity-0")
+      )
+        return;
+      promoBubbleShown = true;
+      if (promoBubble) {
+        promoBubble.classList.remove(
+          "opacity-0",
+          "pointer-events-none",
+          "translate-y-4",
+        );
+        promoBubble.classList.add(
+          "opacity-100",
+          "pointer-events-auto",
+          "translate-y-0",
+        );
+        playNotificationSound();
+      }
+    };
+
+    const hidePromoBubble = (permanently = false) => {
+      if (permanently) {
+        promoBubbleClosed = true;
+      }
+      if (promoBubble) {
+        promoBubble.classList.remove(
+          "opacity-100",
+          "pointer-events-auto",
+          "translate-y-0",
+        );
+        promoBubble.classList.add(
+          "opacity-0",
+          "pointer-events-none",
+          "translate-y-4",
+        );
+      }
+    };
+
     let introMessage = "";
 
     const addMessage = (text, isBot = true) => {
@@ -533,9 +611,35 @@
       container.scrollTop = container.scrollHeight;
     };
 
+    const showChatBtn = () => {
+      chatBtn.classList.remove("opacity-0", "pointer-events-none", "scale-95");
+      chatBtn.classList.add("opacity-100", "pointer-events-auto", "scale-100");
+    };
+
+    const hideChatBtn = () => {
+      chatBtn.classList.remove(
+        "opacity-100",
+        "pointer-events-auto",
+        "scale-100",
+      );
+      chatBtn.classList.add("opacity-0", "pointer-events-none", "scale-95");
+    };
+
     const openChat = () => {
-      modal.classList.remove("opacity-0", "pointer-events-none", "translate-y-4", "scale-95");
-      modal.classList.add("opacity-100", "pointer-events-auto", "translate-y-0", "scale-100");
+      hidePromoBubble(false);
+      hideChatBtn();
+      modal.classList.remove(
+        "opacity-0",
+        "pointer-events-none",
+        "translate-y-4",
+        "scale-95",
+      );
+      modal.classList.add(
+        "opacity-100",
+        "pointer-events-auto",
+        "translate-y-0",
+        "scale-100",
+      );
       modal.setAttribute("aria-hidden", "false");
       if (step === 0) {
         window.setTimeout(() => {
@@ -546,9 +650,21 @@
     };
 
     const closeChat = () => {
-      modal.classList.remove("opacity-100", "pointer-events-auto", "translate-y-0", "scale-100");
-      modal.classList.add("opacity-0", "pointer-events-none", "translate-y-4", "scale-95");
+      modal.classList.remove(
+        "opacity-100",
+        "pointer-events-auto",
+        "translate-y-0",
+        "scale-100",
+      );
+      modal.classList.add(
+        "opacity-0",
+        "pointer-events-none",
+        "translate-y-4",
+        "scale-95",
+      );
       modal.setAttribute("aria-hidden", "true");
+      hidePromoBubble(true);
+      showChatBtn();
     };
 
     chatBtn.addEventListener("click", () => {
@@ -560,6 +676,25 @@
     });
 
     closeBtn?.addEventListener("click", closeChat);
+
+    // Scroll trigger for promo bubble
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 200) {
+        showPromoBubble();
+      }
+    });
+
+    // Close button on promo bubble
+    closePromoBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      hidePromoBubble(true);
+    });
+
+    // Clicking the promo bubble body opens the chat
+    promoContent?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openChat();
+    });
 
     const submitChatForm = async (formRoot) => {
       const nameEl = $("#chatName", formRoot);
@@ -640,7 +775,7 @@
           addMessage(
             "شرفنا ببيانات حضرتك وسنتواصل معك سريعاً. يرجى إدخال البيانات التالية:",
           );
-          
+
           inputWrap.classList.add("opacity-0", "scale-95");
           window.setTimeout(() => {
             inputWrap.classList.add("hidden");

@@ -144,9 +144,61 @@ $certificates = [
   <?php istiqrar_svg('whatsapp', 'h-9 w-9'); ?>
 </a>
 
-<button id="chatButton" class="fixed bottom-7 right-6 z-50 rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white shadow-xl transition-transform hover:scale-105 active:scale-95">
+<button id="chatButton" class="fixed bottom-7 right-6 z-50 rounded-xl bg-istiqrar-green px-5 py-3 text-sm font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 active:scale-95">
   اتصل بنا الآن
 </button>
+
+<div id="chatPromoBubble" class="fixed bottom-24 right-4 sm:right-6 z-50 flex items-start gap-1 w-[calc(100vw-2rem)] sm:max-w-[340px] opacity-0 translate-y-4 pointer-events-none transition-all duration-300" dir="ltr">
+  <!-- Robot Avatar -->
+  <div class="relative flex-shrink-0">
+    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-istiqrar-green text-white shadow-lg border-2 border-white">
+      <svg class="h-8 w-8 text-white" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="6" width="4" height="8" rx="2" fill="currentColor"/>
+        <circle cx="32" cy="5" r="3" fill="currentColor"/>
+        <rect x="10" y="24" width="4" height="12" rx="2" fill="currentColor" opacity="0.8"/>
+        <rect x="50" y="24" width="4" height="12" rx="2" fill="currentColor" opacity="0.8"/>
+        <rect x="14" y="14" width="36" height="28" rx="8" fill="currentColor"/>
+        <rect x="18" y="18" width="28" height="20" rx="4" fill="#0a6b33"/>
+        <circle cx="26" cy="28" r="3" fill="white"/>
+        <circle cx="38" cy="28" r="3" fill="white"/>
+        <path d="M28 34C28 34 30 36 32 36C34 36 36 34 36 34" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Message Bubble -->
+  <div class="relative flex flex-col bg-white rounded-2xl p-4 shadow-xl border border-slate-100 w-full cursor-pointer" id="promoBubbleContent" dir="rtl">
+    <!-- Close Button -->
+    <button type="button" id="closePromoBubble" class="absolute -top-2.5 -right-2.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-white border border-slate-200 shadow text-slate-400 hover:text-slate-600 transition-colors" aria-label="إغلاق">
+      <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    
+    <div class="flex justify-end items-center gap-1.5 mb-1">
+      <span class="text-xs font-bold text-slate-800">ساهر</span>
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-blue-500 animate-pulse"></span>
+    </div>
+    <p class="text-[13px] leading-relaxed text-slate-700 font-semibold mb-3 text-right">
+      تواصل الان وأحصل علي خصم 15% بمناسبة طلبك الاول
+    </p>
+    <!-- Fake Reply Box -->
+    <div class="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-slate-400" dir="ltr">
+      <span class="text-[11px] font-medium text-slate-400">Reply to ساهر...</span>
+      <div class="flex items-center gap-1.5">
+        <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+          <line x1="9" y1="9" x2="9.01" y2="9" />
+          <line x1="15" y1="9" x2="15.01" y2="9" />
+        </svg>
+        <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="chatModal" class="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-80 bg-white rounded-2xl shadow-2xl overflow-hidden opacity-0 pointer-events-none translate-y-4 scale-95 transition-all duration-300">
   <div class="flex items-center justify-between bg-green-600 p-4 text-white">
