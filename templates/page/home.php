@@ -176,14 +176,14 @@ $about_image_url = get_theme_mod(
 ?>
 
 <main>
-  <section class="bs-hero-pattern hero-section relative overflow-hidden bg-istiqrar-green pb-10 sm:pb-14 text-white lg:pb-16">
+  <section class="bs-hero-pattern hero-section relative overflow-hidden bg-istiqrar-green">
     <div class="pointer-events-none absolute right-12 top-4 h-24 w-24 rotate-45 rounded-2xl border-8 border-white/5"></div>
     <div class="bs-container flex min-w-0 items-center justify-between gap-5 max-900:flex-col max-900:items-start">
       <div class="min-w-0 text-center lg:text-right px-8 max-900:text-right max-900:px-4">
         <span class="mb-3 sm:mb-6 inline-flex rounded-full bg-white/80 px-6 py-2 text-sm font-bold text-istiqrar-green"><?php echo esc_html(
           get_theme_mod("istiqrar_hero_badge", "الخبير الأول في دراسات الجدوى"),
         ); ?></span>
-        <h1 class="mx-auto max-w-4xl text-3xl font-bold leading-[50px] lg:leading-[70px] md:text-5xl lg:mx-0">
+        <h1 class="mx-auto max-w-4xl text-3xl font-bold leading-[50px] lg:leading-[70px] md:text-5xl lg:mx-0 text-white">
           <?php echo esc_html(
             get_theme_mod("istiqrar_hero_title_1", "لا تخاطر "),
           ); ?>
@@ -233,7 +233,7 @@ $about_image_url = get_theme_mod(
       </div>
 
       <div class="min-w-0 max-900:w-full max-900:px-4">
-        <form data-ajax-form data-form-name="نموذج التواصل - الصفحة الرئيسية" class="relative mx-auto w-full max-w-[450px] overflow-hidden rounded-[40px] bg-white p-5 shadow-2xl sm:p-8 lg:p-10" novalidate>
+        <form data-ajax-form data-form-name="نموذج التواصل - الصفحة الرئيسية" class="relative w-full max-w-[450px] overflow-hidden rounded-[40px] bg-white p-5 shadow-2xl sm:p-8 lg:p-10" novalidate>
           <input type="hidden" name="action" value="istiqrar_consultation">
           <?php istiqrar_forms_honeypot_field(); ?>
           <div class="absolute -left-10 -top-10 h-36 w-36 rounded-full bg-[#E8EFFE]/60"></div>

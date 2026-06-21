@@ -152,7 +152,13 @@
   .bs-container {
     @apply mx-auto w-full max-w-[1200px] px-3;
   }
+  .hero-section {
+    @apply pt-[125px] sm:pt-[160px] pb-8 sm:pb-10;
+  }
 
+  .iv-no-results[hidden] {
+    display: none !important;
+  }
   .bs-pill {
     @apply inline-flex items-center justify-center rounded-[20px] bg-istiqrar-greenPale px-5 py-2 text-sm font-bold text-istiqrar-green;
   }

@@ -845,6 +845,22 @@ img,
   padding-right: 0.75rem;
 }
 
+.hero-section {
+  padding-top: 125px;
+  padding-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .hero-section {
+    padding-top: 160px;
+    padding-bottom: 2.5rem;
+  }
+}
+
+.iv-no-results[hidden] {
+  display: none !important;
+}
+
 .bs-pill {
   display: inline-flex;
   align-items: center;
@@ -3600,10 +3616,6 @@ main .\!widget select,
   padding-bottom: 2rem;
 }
 
-.pb-10 {
-  padding-bottom: 2.5rem;
-}
-
 .pb-14 {
   padding-bottom: 3.5rem;
 }
@@ -5195,10 +5207,6 @@ body.mobile-menu-open {
     padding-bottom: 2.25rem;
   }
 
-  .sm\:pb-14 {
-    padding-bottom: 3.5rem;
-  }
-
   .sm\:pb-20 {
     padding-bottom: 5rem;
   }
@@ -5549,10 +5557,6 @@ body.mobile-menu-open {
   .lg\:py-20 {
     padding-top: 5rem;
     padding-bottom: 5rem;
-  }
-
-  .lg\:pb-16 {
-    padding-bottom: 4rem;
   }
 
   .lg\:text-right {
