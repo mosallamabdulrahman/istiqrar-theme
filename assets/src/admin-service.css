@@ -1,0 +1,62 @@
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .service-admin-grid {
+    @apply grid grid-cols-1 gap-6 p-2 lg:grid-cols-2;
+  }
+
+  .service-admin-field {
+    @apply block min-w-0;
+  }
+
+  .service-admin-field > span {
+    @apply mb-2 block text-sm font-bold text-slate-800;
+  }
+
+  .service-admin-field input,
+  .service-admin-field textarea {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm shadow-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15;
+  }
+
+  .service-admin-field small,
+  .service-admin-note {
+    @apply mt-2 block text-xs leading-6 text-slate-500;
+  }
+
+  .service-admin-note {
+    @apply rounded-lg bg-emerald-50 p-4 font-bold text-emerald-800;
+  }
+
+  .service-repeater-list {
+    @apply space-y-4;
+  }
+
+  .service-repeater-row {
+    @apply relative grid grid-cols-[42px_minmax(0,1fr)_auto] items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm transition;
+  }
+
+  .service-repeater-row.is-dragging {
+    @apply border-emerald-500 opacity-60 shadow-lg;
+  }
+
+  .service-repeater-fields {
+    @apply grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2;
+  }
+
+  .service-admin-field-wide {
+    @apply lg:col-span-2;
+  }
+
+  .service-drag-handle {
+    @apply grid h-10 w-10 cursor-move place-items-center rounded-lg border border-slate-300 bg-white text-xl font-bold text-slate-500 hover:border-emerald-600 hover:text-emerald-700;
+  }
+
+  .service-remove-row {
+    @apply rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-bold text-red-600 hover:bg-red-50;
+  }
+
+  .service-add-row {
+    @apply mt-5 rounded-lg bg-emerald-700 px-5 py-3 font-bold text-white shadow-sm hover:bg-emerald-800;
+  }
+}

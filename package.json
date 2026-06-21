@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i ./assets/src/tailwind.css -o ./assets/css/istiqrar-tailwind.css --minify && tailwindcss -c tailwind.config.js -i ./assets/src/admin-service.css -o ./assets/css/admin-service.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i ./assets/src/tailwind.css -o ./assets/css/istiqrar-tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "dependencies": {
+    "@fontsource/almarai": "^5.2.8",
+    "aos": "^2.3.4"
+  }
+}
