@@ -13,8 +13,9 @@ $social_links = [
   ['icon' => 'linkedin', 'url' => get_theme_mod('istiqrar_linkedin', '#'), 'label' => 'LinkedIn'],
 ];
 $important_links = [
-  'الأسئلة الشائعة' => '/الأسئلة-الشائعة',
-  'آراء العملاء' => '#testimonials'
+    'الفرص الاستثمارية' => home_url('/الفرص-الاستثمارية'),
+    'الأسئلة الشائعة'   => home_url('/الأسئلة-الشائعة'),
+    'آراء العملاء'      => home_url('#testimonials') 
 ];
 $theme_uri = get_template_directory_uri();
 $certificates = [

@@ -246,49 +246,79 @@ function istiqrar_feasibility_categories_widget_content($title = '') {
     <?php
 }
 
-function istiqrar_feasibility_testimonials($title = '') {
-    $title = $title ?: __('آراء عملائنا', 'istiqrar');
-    $reviews = [
+function istiqrar_get_testimonials_data() {
+    $testi_defaults = [
         [
-            'name'    => 'أحمد الحربي',
-            'country' => 'المملكة العربية السعودية',
-            'review'  => 'أشكر فريق استقرار على دراسة الجدوى التي أعدوها لمشروعي. شرحوا كل التفاصيل المالية والتسويقية بوضوح، ومنحوني ثقة كبيرة في خطوات التنفيذ.',
+            'أ/ محمد الشناوي',
+            'جمهورية مصر العربية',
+            'بشكر شركة استقرار على مجهودهم الرائع في إعداد دراسة جدوى دقيقة وشاملة.',
+            'egypt',
         ],
         [
-            'name'    => 'محمد القحطاني',
-            'country' => 'المملكة العربية السعودية',
-            'review'  => 'الدراسة كانت منظمة وعملية، والأرقام واضحة ومدعومة بتحليل جيد للسوق. ساعدتنا النتائج في تعديل نموذج المشروع قبل البدء.',
+            'أ/ فهد الحربي',
+            'المملكة العربية السعودية',
+            'الفريق كان متعاونًا وشرحوا كل التفاصيل المالية والتسويقية بوضوح.',
+            'saudi',
         ],
         [
-            'name'    => 'سارة العتيبي',
-            'country' => 'المملكة العربية السعودية',
-            'review'  => 'تجربة احترافية من أول تواصل حتى تسليم الدراسة. الفريق متعاون وسريع، والتوصيات كانت قابلة للتطبيق ومناسبة لطبيعة مشروعنا.',
+            'أ/ هند المهيري',
+            'الإمارات العربية المتحدة',
+            'الفريق كان صريحًا ومفصلًا وقدم خطوات التشغيل والتسويق بطريقة سهلة.',
+            'uae',
         ],
     ];
+
+    $testimonials = [];
+    for ($i = 1; $i <= 3; $i++) {
+        $def = $testi_defaults[$i - 1];
+        $testimonials[] = [
+            'name'    => get_theme_mod("istiqrar_testi_name_$i", $def[0]),
+            'country' => get_theme_mod("istiqrar_testi_country_$i", $def[1]),
+            'opinion' => get_theme_mod("istiqrar_testi_opinion_$i", $def[2]),
+            'flag'    => get_theme_mod("istiqrar_testi_flag_$i", $def[3]),
+        ];
+    }
+    return $testimonials;
+}
+
+function istiqrar_testimonial_flag_svg($flag) {
+    if ($flag === 'egypt') : ?>
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="h-full w-full object-cover" preserveAspectRatio="xMidYMid meet"><path d="M32 2C18.9 2 7.8 10.4 3.7 22h56.6C56.2 10.4 45.1 2 32 2z" fill="#ed4c5c"></path><path d="M32 62c13.1 0 24.2-8.3 28.3-20H3.7C7.8 53.7 18.9 62 32 62z" fill="#3e4347"></path><path d="M3.7 22C2.6 25.1 2 28.5 2 32s.6 6.9 1.7 10h56.6c1.1-3.1 1.7-6.5 1.7-10s-.6-6.9-1.7-10H3.7z" fill="#f9f9f9"></path><g fill="#c09300"><path d="M30.6 25.1c.3-.2.5 0 .7.2c.1.2.1.8-.1 1.5c-.1.4-.4.8-.6 1.1c.4 0 .9-.1 1.4-.3c.5.2.9.3 1.4.3c-.2-.4-.4-1.2-.3-1.8c0-.9-.1-1.2-.3-1.4c-.2-.2-.7-.3-1-.3c-.2 0-.2.1-.2.1c-.4-.1-.7-.1-.9 0c-.2.2-.2.7-.1.6"/><path d="M37.3 28.1c-.2-1.1-1.3-.8-2.2-.3c-.4.2-.8.4-1.2.4h-.3c-.5 0-1.1-.1-1.6-.3c-.5.2-1.1.3-1.6.3h-.2c-.5 0-.9-.2-1.3-.5c-.8-.4-1.9-.7-2.2.3l.5-.3l-.4 9.6l.2-.2l.4-9.3c.1.1.5.5.6.5l-.3 8.1l.3-.3l.3-7.7c.1.1.4.3.5.4l-.3 6.7l.8-.7l.8-2.7c-.7-1.5-.6-2.8-.6-2.8h.2c.5 0 1.6-.3 2.1-.6l.2-.1c0 .1.1.1.2.2c.5.3 1.6.6 2.1.6h.2s.1 1.3-.6 2.8l.7 2.6l.8.7l-.3-6.6c.1-.1.3-.3.5-.4l.3 7.5l.3.3l-.3-8c.1-.1.5-.4.6-.5l.4 9.2l.2.2l-.4-9.5c.1.1.4.3.6.4"/><path d="M31.1 29.7v3.9s0 .1.1.1l.4.5l.3.3l.3-.3l.5-.5v-3.8c-.3-.1-.6-.2-.8-.4c-.1-.1-.4 0-.8.2"/></g></svg>
+    <?php elseif ($flag === 'saudi') : ?>
+        <svg xmlns="http://w3.org" viewBox="0 0 512 512" width="100%" height="100%"><defs><clipPath id="circleViewUnified"><circle cx="256" cy="256" r="256"/></clipPath></defs><g clip-path="url(#circleViewUnified)"><rect width="512" height="512" fill="#006C35"/><g fill="#FFFFFF"><path d="M160 190 c-5-1 -10-5 -10-10 0-8 6-12 15-10 7 2 11 9 9 15 -2 5-9 7-14 5z m65 -15 c0-14 13-25 27-25 15 0 28 12 28 27 0 13-11 23-25 23 -16 0-30-11-30-25z m92 50 c-22 0-37-18-37-43 0-23 16-42 38-42 23 0 37 19 37 44 0 23-15 41-38 41z" opacity="0.95"/><path d="M190 220 c0-15 8-25 22-27 15-1 28 10 28 25 0 16-11 27-26 27 -14 0-24-10-24-25z m90 5 c0-19 14-30 33-28 17 2 27 15 25 32 -2 15-15 26-31 25 -16-1-27-14-27-29z" opacity="0.95"/><path d="M130 310 l230 0 c5 0 5 8 0 8 l-230 0 c-5 0-5-8 0-8 z"/><path d="M360 304 l0 20 l6-10 z M130 306 l-10 0 l0 16 l10 0 z"/></g></g></svg>
+    <?php else : ?>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5000 5000" class="h-full w-full object-cover"><defs><clipPath id="clip-uae-0"><path clip-rule="nonzero" d="M 850 1937 L 4150 1937 L 4150 3045 L 850 3045 Z"/></clipPath><clipPath id="clip-uae-1"><path clip-rule="evenodd" d="M 2500 850 C 3410.66 850 4150 1589.34 4150 2500 C 4150 3410.66 3410.66 4150 2500 4150 C 1589.34 4150 850 3410.66 850 2500 C 850 1589.34 1589.34 850 2500 850 Z"/></clipPath><clipPath id="clip-uae-2"><path clip-rule="nonzero" d="M 850 850 L 4150 850 L 4150 1938 L 850 1938 Z"/></clipPath><clipPath id="clip-uae-3"><path clip-rule="evenodd" d="M 2500 850 C 3410.66 850 4150 1589.34 4150 2500 C 4150 3410.66 3410.66 4150 2500 4150 C 1589.34 4150 850 3410.66 850 2500 C 850 1589.34 1589.34 850 2500 850 Z"/></clipPath><clipPath id="clip-uae-4"><path clip-rule="nonzero" d="M 850 3044 L 4150 3044 L 4150 4150 L 850 4150 Z"/></clipPath><clipPath id="clip-uae-5"><path clip-rule="evenodd" d="M 2500 850 C 3410.66 850 4150 1589.34 4150 2500 C 4150 3410.66 3410.66 4150 2500 4150 C 1589.34 4150 850 3410.66 850 2500 C 850 1589.34 1589.34 850 2500 850 Z"/></clipPath><clipPath id="clip-uae-6"><path clip-rule="nonzero" d="M 850 850 L 1976 850 L 1976 4150 L 850 4150 Z"/></clipPath><clipPath id="clip-uae-7"><path clip-rule="evenodd" d="M 2500 850 C 3410.66 850 4150 1589.34 4150 2500 C 4150 3410.66 3410.66 4150 2500 4150 C 1589.34 4150 850 3410.66 850 2500 C 850 1589.34 1589.34 850 2500 850 Z"/></clipPath></defs><rect x="-500" y="-500" width="6000" height="6000" fill="rgb(90%,90%,90%)" fill-opacity="1"/><g clip-path="url(#clip-uae-0)"><g clip-path="url(#clip-uae-1)"><path fill-rule="evenodd" fill="rgb(100%,100%,100%)" d="M 4164 1937 L 850 1937 L 850 3044 L 4164 3044 Z"/></g></g><g clip-path="url(#clip-uae-2)"><g clip-path="url(#clip-uae-3)"><path fill-rule="evenodd" fill="rgb(0%,49%,27%)" d="M 4164 830 L 850 830 L 850 1937 L 4164 1937 Z"/></g></g><g clip-path="url(#clip-uae-4)"><g clip-path="url(#clip-uae-5)"><path fill-rule="evenodd" fill="rgb(0%,0%,0%)" d="M 4164 3044 L 850 3044 L 850 4151 L 4164 4151 Z"/></g></g><g clip-path="url(#clip-uae-6)"><g clip-path="url(#clip-uae-7)"><path fill-rule="evenodd" fill="rgb(98%,4%,2%)" d="M 850 830 L 850 4151 L 1975 4151 L 1975 830 Z"/></g></g><path fill="none" stroke-width="400" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(100%,100%,100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 25000 41500 C 34107 41500 41500 34107 41500 25000 C 41500 15893 34107 8500 25000 8500 C 15893 8500 8500 15893 8500 25000 C 8500 34107 15893 41500 25000 41500 Z" transform="matrix(0.1,0,0,-0.1,0,5000)"/></svg>
+    <?php endif;
+}
+
+function istiqrar_feasibility_testimonials($title = '') {
+    $title = $title ?: __('آراء عملائنا', 'istiqrar');
+    $testimonials = istiqrar_get_testimonials_data();
+    if (empty($testimonials)) return;
     ?>
     <section class="feasibility-widget overflow-hidden" data-testimonials>
         <div class="p-6">
             <div class="flex items-center justify-between gap-4">
                 <h2 class="text-2xl font-bold text-istiqrar-green"><?php echo esc_html($title); ?></h2>
                 <div class="flex gap-2" dir="ltr">
-                    <button class="feasibility-review-arrow" type="button" data-review-prev aria-label="<?php esc_attr_e('الرأي السابق', 'istiqrar'); ?>">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m15 18-6-6 6-6"/></svg>
+                    <button class="grid h-9 w-9 place-items-center rounded-lg bg-istiqrar-green text-white transition hover:bg-istiqrar-greenDark disabled:opacity-50" type="button" data-review-prev aria-label="<?php esc_attr_e('الرأي السابق', 'istiqrar'); ?>">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m15 18-6-6 6-6"/></svg>
                     </button>
-                    <button class="feasibility-review-arrow" type="button" data-review-next aria-label="<?php esc_attr_e('الرأي التالي', 'istiqrar'); ?>">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>
+                    <button class="grid h-9 w-9 place-items-center rounded-lg bg-istiqrar-green text-white transition hover:bg-istiqrar-greenDark disabled:opacity-50" type="button" data-review-next aria-label="<?php esc_attr_e('الرأي التالي', 'istiqrar'); ?>">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>
                     </button>
                 </div>
             </div>
-            <div class="mt-6 min-h-[330px] bg-[#f8faf9] p-5">
-                <?php foreach ($reviews as $index => $review) : ?>
-                    <article class="feasibility-review-slide <?php echo $index ? 'hidden' : ''; ?>" data-review-slide aria-hidden="<?php echo $index ? 'true' : 'false'; ?>">
+            <div class="relative mt-6 min-h-[280px] overflow-hidden rounded-xl bg-[#f8faf9] p-5" data-review-track>
+                <?php foreach ($testimonials as $index => $testimonial) : ?>
+                    <article class="feasibility-review-slide absolute inset-0 p-5 <?php echo $index === 0 ? '' : 'hidden'; ?>" data-review-slide="<?php echo esc_attr($index); ?>" aria-hidden="<?php echo $index ? 'true' : 'false'; ?>">
                         <div class="flex items-center gap-4">
-                            <span class="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-istiqrar-green text-white">
-                                <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5.52 0-10 2.69-10 6v2h20v-2c0-3.31-4.48-6-10-6Z"/></svg>
-                            </span>
+                            <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-slate-100 shadow-sm">
+                                <?php istiqrar_testimonial_flag_svg($testimonial['flag']); ?>
+                            </div>
                             <div>
-                                <h3 class="text-lg font-bold text-istiqrar-green"><?php echo esc_html($review['name']); ?></h3>
-                                <p class="mt-1 text-sm text-slate-500"><?php echo esc_html($review['country']); ?></p>
+                                <h3 class="text-lg font-bold text-istiqrar-green"><?php echo esc_html($testimonial['name']); ?></h3>
+                                <p class="mt-1 text-sm text-slate-500"><?php echo esc_html($testimonial['country']); ?></p>
                             </div>
                         </div>
                         <div class="mt-4 flex gap-1 text-istiqrar-yellow" aria-label="<?php esc_attr_e('تقييم خمس نجوم', 'istiqrar'); ?>">
@@ -296,8 +326,13 @@ function istiqrar_feasibility_testimonials($title = '') {
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.93 5.94 6.56.95-4.75 4.63 1.12 6.54L12 17.48l-5.86 3.08 1.12-6.54-4.75-4.63 6.56-.95L12 2.5Z"/></svg>
                             <?php endfor; ?>
                         </div>
-                        <p class="mt-4 text-base leading-8 text-slate-700"><?php echo esc_html($review['review']); ?></p>
+                        <p class="mt-4 text-base leading-8 text-slate-700">" <?php echo esc_html($testimonial['opinion']); ?></p>
                     </article>
+                <?php endforeach; ?>
+            </div>
+            <div class="mt-4 flex items-center justify-center gap-2" data-review-dots>
+                <?php foreach ($testimonials as $index => $testimonial) : ?>
+                    <button class="h-2.5 rounded-full transition-all duration-300 <?php echo $index === 0 ? 'bg-istiqrar-green w-6' : 'bg-slate-300 w-2.5'; ?>" type="button" data-review-dot="<?php echo esc_attr($index); ?>" aria-label="<?php printf(esc_attr__('الرأي %d', 'istiqrar'), $index + 1); ?>"></button>
                 <?php endforeach; ?>
             </div>
         </div>

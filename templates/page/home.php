@@ -135,39 +135,8 @@ $why_reasons = [
   ],
 ];
 
-$testi_defaults = [
-  [
-    "أ/ محمد الشناوي",
-    "جمهورية مصر العربية",
-    "بشكر شركة استقرار على مجهودهم الرائع في إعداد دراسة جدوى دقيقة وشاملة.",
-    "egypt",
-  ],
-  [
-    "أ/ فهد الحربي",
-    "المملكة العربية السعودية",
-    "الفريق كان متعاونًا وشرحوا كل التفاصيل المالية والتسويقية بوضوح.",
-    "saudi",
-  ],
-  [
-    "أ/ هند المهيري",
-    "الإمارات العربية المتحدة",
-    "الفريق كان صريحًا ومفصلًا وقدم خطوات التشغيل والتسويق بطريقة سهلة.",
-    "uae",
-  ],
-];
+$testimonials = istiqrar_get_testimonials_data();
 
-$testimonials = [];
-for ($i = 1; $i <= 3; $i++) {
-  $def = $testi_defaults[$i - 1];
-  $t_name = get_theme_mod("istiqrar_testi_name_$i", $def[0]);
-
-  $testimonials[] = [
-    "name" => $t_name,
-    "country" => get_theme_mod("istiqrar_testi_country_$i", $def[1]),
-    "opinion" => get_theme_mod("istiqrar_testi_opinion_$i", $def[2]),
-    "flag" => get_theme_mod("istiqrar_testi_flag_$i", $def[3]),
-  ];
-}
 
 $about_image_url = get_theme_mod(
   "istiqrar_about_img",
@@ -831,7 +800,7 @@ $about_image_url = get_theme_mod(
     </div>
   </section>
 
-  <section id="testimonials" class="scroll-mt-6 bg-istiqrar-body px-4 py-20">
+  <section id="testimonials" class="scroll-mt-6 bg-istiqrar-body px-4 py-20" data-testimonials>
     <div class="mx-auto bs-container">
       <div class="mx-auto mb-16 max-w-3xl text-center">
         <h2 class="mb-4 text-3xl font-bold leading-tight tracking-tight text-[#166534] font-almarai sm:text-4xl">
@@ -850,115 +819,63 @@ $about_image_url = get_theme_mod(
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        <?php foreach ($testimonials as $testimonial): ?>
-          <article class="group relative flex flex-col justify-between rounded-2xl border-t-4 border-[#166534]/90 bg-white p-8 text-right shadow-lg transition-all duration-300 hover:scale-101 hover:shadow-xl sm:p-9 md:rounded-xl">
-            <div class="pointer-events-none text-emerald-100/80 transition-colors group-hover:text-emerald-200 mb-[6px]">
-              <svg class="h-12 w-12 transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>
-            </div>
+      <div class="relative mx-auto max-w-3xl">
+        <!-- Navigation Arrows -->
+        <div class="absolute -left-4 top-1/2 z-20 -translate-y-1/2 max-lg:hidden">
+          <button class="grid h-12 w-12 place-items-center rounded-full bg-istiqrar-green text-white shadow-lg transition-all duration-300 hover:bg-istiqrar-greenDark hover:scale-110" type="button" data-review-prev aria-label="<?php esc_attr_e('الرأي السابق', 'istiqrar'); ?>">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="absolute -right-4 top-1/2 z-20 -translate-y-1/2 max-lg:hidden">
+          <button class="grid h-12 w-12 place-items-center rounded-full bg-istiqrar-green text-white shadow-lg transition-all duration-300 hover:bg-istiqrar-greenDark hover:scale-110" type="button" data-review-next aria-label="<?php esc_attr_e('الرأي التالي', 'istiqrar'); ?>">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
 
-            <div class="mb-5">
-              <p class="text-[14px] font-medium !leading-5 text-slate-650 sm:text-sm">
-                “ <?php echo esc_html($testimonial["opinion"]); ?>
+        <!-- Slides Container -->
+        <div class="relative min-h-[320px] overflow-hidden rounded-2xl bg-white p-8 shadow-lg border-t-4 border-[#166534]/90 sm:p-10" data-review-track>
+          <?php foreach ($testimonials as $index => $testimonial): ?>
+            <article class="feasibility-review-slide absolute inset-0 p-8 sm:p-10 <?php echo $index === 0 ? '' : 'hidden'; ?>" data-review-slide="<?php echo esc_attr($index); ?>" aria-hidden="<?php echo $index ? 'true' : 'false'; ?>">
+              <div class="pointer-events-none text-emerald-100/80 mb-2">
+                <svg class="h-10 w-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>
+              </div>
+
+              <p class="mb-6 text-base font-medium leading-8 text-slate-700 sm:text-lg">
+                " <?php echo esc_html($testimonial["opinion"]); ?>
               </p>
-            </div>
 
-            <div class="flex items-center gap-2">
-              <div class="">
-                <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-slate-100 shadow-sm">
-                  <?php if ($testimonial["flag"] === "egypt"): ?>
-                    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="h-full w-full object-cover" preserveAspectRatio="xMidYMid meet"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M32 2C18.9 2 7.8 10.4 3.7 22h56.6C56.2 10.4 45.1 2 32 2z" fill="#ed4c5c"> </path> <path d="M32 62c13.1 0 24.2-8.3 28.3-20H3.7C7.8 53.7 18.9 62 32 62z" fill="#3e4347"> </path> <path d="M3.7 22C2.6 25.1 2 28.5 2 32s.6 6.9 1.7 10h56.6c1.1-3.1 1.7-6.5 1.7-10s-.6-6.9-1.7-10H3.7z" fill="#f9f9f9"> </path> <g fill="#ffffff"> <path d="M30.6 25.1c.3-.2.5 0 .7.2c.1.2.1.8-.1 1.5c-.1.4-.4.8-.6 1.1c.4 0 .9-.1 1.4-.3c.5.2.9.3 1.4.3c-.2-.4-.4-1.2-.3-1.8c0-.9-.1-1.2-.3-1.4c-.2-.2-.7-.3-1-.3c-.2 0-.2.1-.2.1c-.4-.1-.7-.1-.9 0c-.2.2-.2.7-.1.6"> </path> <path d="M37.3 28.1c-.2-1.1-1.3-.8-2.2-.3c-.4.2-.8.4-1.2.4h-.3c-.5 0-1.1-.1-1.6-.3c-.5.2-1.1.3-1.6.3h-.2c-.5 0-.9-.2-1.3-.5c-.8-.4-1.9-.7-2.2.3c.2-.1.4-.3.5-.3l-.4 9.6l.2-.2l.4-9.3c.1.1.5.5.6.5l-.3 8.1l.3-.3l.3-7.7c.1.1.4.3.5.4l-.3 6.7l.8-.7l.8-2.7c-.7-1.5-.6-2.8-.6-2.8h.2c.5 0 1.6-.3 2.1-.6c.1 0 .1-.1.2-.1c0 .1.1.1.2.2c.5.3 1.6.6 2.1.6h.2s.1 1.3-.6 2.8l.7 2.6l.8.7l-.3-6.6c.1-.1.3-.3.5-.4l.3 7.5l.3.3l-.3-8c.1-.1.5-.4.6-.5l.4 9.2l.2.2l-.4-9.5c.1.1.4.3.6.4"> </path> <path d="M31.1 29.7v3.9s0 .1.1.1c.1.2.3.3.4.5l.3.3l.3-.3l.5-.5v-3.8c-.3-.1-.6-.2-.8-.4c-.1-.1-.4 0-.8.2"> </path> </g> <path d="M36.3 37.9c0-.5-.5-.5-.9-.4c-.1 0-.1 0-.2.1l-.6-2.2l3.3 3.2l-.4-10.4c-.1-1.6-1.4-1.2-2.3-.6c-.5.3-.9.5-1.4.5c-.7-1.2-.3-2.8-.8-3.2c-.2-.2-.9-.5-1.4-.5c-.3 0-.2.2-.2.2c-.5-.1-.9-.1-1.1.1c-.2.1 0 1.1.1.9c.3-.3.4-.2.6.1c.2.3-.2 1.5-.7 2.4c-.6 0-1.1-.2-1.6-.5c-1-.6-2.3-.9-2.3.6L26 38.5l3.3-3.1l-.6 2.1c-.1 0-.1 0-.2-.1c-.4-.1-.9-.1-.9.4c-.6-.1-.8.8-.2 1c0 .3 0 .5.4.5c.9.3 2.5.4 4.1.4s3.2-.1 4.1-.4c.4-.1.4-.3.4-.5c.8-.2.5-1.1-.1-.9m-5.1-4.3c0-.1 0-.1 0 0l-.1-.1v-3.8c.4-.1.7-.2.9-.4c.2.2.5.3.8.4v3.8c-.2.2-.3.4-.5.5l-.3.3l-.3-.3c-.2-.1-.3-.3-.5-.4m0-6.7c.2-.7.2-1.3.1-1.5c-.2-.2-.4-.4-.7-.2c-.1.1-.1-.4.1-.5c.2-.1.5-.1.9 0c0 0 0-.2.2-.1c.3 0 .9.2 1 .3c.1.1.3.5.3 1.4c0 .6.1 1.4.3 1.8c-.4 0-.9-.1-1.4-.3c-.5.2-.9.3-1.4.3c.2-.4.5-.8.6-1.2m-2.6 8.9l.3-6.7c-.1-.1-.3-.3-.5-.4l-.4 7.6l-.3.3l.3-8.1c-.1-.1-.5-.4-.6-.5l-.4 9.3l-.2.2l.4-9.6c-.1 0-.4.1-.5.3c.3-1 1.4-.7 2.2-.2c.4.3.9.4 1.3.5h.2c.5 0 1-.1 1.6-.3c.6.2 1.1.3 1.6.3h.3c.4-.1.8-.2 1.2-.4c.9-.5 2-.8 2.2.3c-.2-.1-.5-.3-.6-.3l.4 9.5l-.2-.2l-.4-9.4c-.1.1-.5-.5-.6-.5l.3 8l-.3-.3l-.3-7.5c-.1.1-.4.3-.5.4l.3 6.6l-.8-.7l-.7-2.6c.7-1.5.6-2.8.6-2.8h-.2c-.5 0-1.6-.2-2.1-.6c-.1 0-.1-.1-.2-.2c0 0-.1.1-.2.1c-.5.3-1.6.6-2.1.6h-.2s-.1 1.3.6 2.8l-.8 2.7l-.7.8m3.4 2h-1.1l.7-3.4c.1.1.2.2.4.3c.1-.1.3-.2.4-.3l.8 3.4H32" fill="#c09300"> </path> </g></svg>
-                  <?php elseif (
-                    $testimonial["flag"] === "saudi"
-                  ): ?><svg xmlns="http://w3.org" viewBox="0 0 512 512" width="100%" height="100%">
-  <defs>
-    <!-- Clip path to force everything into a perfect circle -->
-    <clipPath id="circleView">
-      <circle cx="256" cy="256" r="256" />
-    </clipPath>
-  </defs>
-  <g clip-path="url(#circleView)">
-    <!-- KSA Green Background -->
-    <rect width="512" height="512" fill="#006C35" />
-    <!-- Shahada Script & Sword (White) -->
-    <g fill="#FFFFFF">
-      <!-- Shahada Calligraphy Articulation -->
-      <path d="M160 190 c-5-1 -10-5 -10-10 0-8 6-12 15-10 7 2 11 9 9 15 -2 5-9 7-14 5z m65 -15 c0-14 13-25 27-25 15 0 28 12 28 27 0 13-11 23-25 23 -16 0-30-11-30-25z m92 50 c-22 0-37-18-37-43 0-23 16-42 38-42 23 0 37 19 37 44 0 23-15 41-38 41z" opacity="0.95"/>
-      <path d="M190 220 c0-15 8-25 22-27 15-1 28 10 28 25 0 16-11 27-26 27 -14 0-24-10-24-25z m90 5 c0-19 14-30 33-28 17 2 27 15 25 32 -2 15-15 26-31 25 -16-1-27-14-27-29z" opacity="0.95"/>
-      <!-- Horizontal Sword -->
-      <path d="M130 310 l230 0 c5 0 5 8 0 8 l-230 0 c-5 0-5-8 0-8 z" />
-      <!-- Sword Handle / Hilt -->
-      <path d="M360 304 l0 20 l6-10 z M130 306 l-10 0 l0 16 l10 0 z" />
-    </g>
-  </g>
-</svg>
-
-                  <?php else: ?>
-  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150"  height="150" class="h-full w-full object-cover"  viewBox="0 0 5000 5000">
-  <defs>
-  <clipPath id="clip-0">
-  <path clip-rule="nonzero" d="M 850 1937 L 4150 1937 L 4150 3045 L 850 3045 Z M 850 1937 "/>
-  </clipPath>
-  <clipPath id="clip-1">
-  <path clip-rule="evenodd" d="M 2500 850 C 3410.660156 850 4150 1589.339844 4150 2500 C 4150 3410.660156 3410.660156 4150 2500 4150 C 1589.339844 4150 850 3410.660156 850 2500 C 850 1589.339844 1589.339844 850 2500 850 Z M 2500 850 "/>
-  </clipPath>
-  <clipPath id="clip-2">
-  <path clip-rule="nonzero" d="M 850 850 L 4150 850 L 4150 1938 L 850 1938 Z M 850 850 "/>
-  </clipPath>
-  <clipPath id="clip-3">
-  <path clip-rule="evenodd" d="M 2500 850 C 3410.660156 850 4150 1589.339844 4150 2500 C 4150 3410.660156 3410.660156 4150 2500 4150 C 1589.339844 4150 850 3410.660156 850 2500 C 850 1589.339844 1589.339844 850 2500 850 Z M 2500 850 "/>
-  </clipPath>
-  <clipPath id="clip-4">
-  <path clip-rule="nonzero" d="M 850 3044 L 4150 3044 L 4150 4150 L 850 4150 Z M 850 3044 "/>
-  </clipPath>
-  <clipPath id="clip-5">
-  <path clip-rule="evenodd" d="M 2500 850 C 3410.660156 850 4150 1589.339844 4150 2500 C 4150 3410.660156 3410.660156 4150 2500 4150 C 1589.339844 4150 850 3410.660156 850 2500 C 850 1589.339844 1589.339844 850 2500 850 Z M 2500 850 "/>
-  </clipPath>
-  <clipPath id="clip-6">
-  <path clip-rule="nonzero" d="M 850 850 L 1976 850 L 1976 4150 L 850 4150 Z M 850 850 "/>
-  </clipPath>
-  <clipPath id="clip-7">
-  <path clip-rule="evenodd" d="M 2500 850 C 3410.660156 850 4150 1589.339844 4150 2500 C 4150 3410.660156 3410.660156 4150 2500 4150 C 1589.339844 4150 850 3410.660156 850 2500 C 850 1589.339844 1589.339844 850 2500 850 Z M 2500 850 "/>
-  </clipPath>
-  </defs>
-  <rect x="-500" y="-500" width="6000" height="6000" fill="rgb(90.039062%, 90.039062%, 90.039062%)" fill-opacity="1"/>
-  <g clip-path="url(#clip-0)">
-  <g clip-path="url(#clip-1)">
-  <path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 4163.988281 1937.058594 L 850.285156 1937.058594 L 850.285156 3044.261719 L 4163.988281 3044.261719 L 4163.988281 1937.058594 "/>
-  </g>
-  </g>
-  <g clip-path="url(#clip-2)">
-  <g clip-path="url(#clip-3)">
-  <path fill-rule="evenodd" fill="rgb(0.299072%, 48.802185%, 26.805115%)" fill-opacity="1" d="M 4163.988281 829.859375 L 850.285156 829.859375 L 850.285156 1937.058594 L 4163.988281 1937.058594 L 4163.988281 829.859375 "/>
-  </g>
-  </g>
-  <g clip-path="url(#clip-4)">
-  <g clip-path="url(#clip-5)">
-  <path fill-rule="evenodd" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 4163.988281 3044.261719 L 850.285156 3044.261719 L 850.285156 4151.460938 L 4163.988281 4151.460938 L 4163.988281 3044.261719 "/>
-  </g>
-  </g>
-  <g clip-path="url(#clip-6)">
-  <g clip-path="url(#clip-7)">
-  <path fill-rule="evenodd" fill="rgb(98.4375%, 3.697205%, 1.997375%)" fill-opacity="1" d="M 850.285156 829.859375 L 850.285156 4151.460938 L 1975.390625 4151.460938 L 1975.390625 829.859375 L 850.285156 829.859375 "/>
-  </g>
-  </g>
-  <path fill="none" stroke-width="400" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 25000 41500 C 34106.601562 41500 41500 34106.601562 41500 25000 C 41500 15893.398438 34106.601562 8500 25000 8500 C 15893.398438 8500 8500 15893.398438 8500 25000 C 8500 34106.601562 15893.398438 41500 25000 41500 Z M 25000 41500 " transform="matrix(0.1, 0, 0, -0.1, 0, 5000)"/>
-  </svg>
-
-                  <?php endif; ?>
+              <div class="flex items-center gap-3">
+                <div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-slate-100 shadow-sm">
+                  <?php istiqrar_testimonial_flag_svg($testimonial['flag']); ?>
+                </div>
+                <div class="text-right">
+                  <h4 class="text-sm font-bold text-[#166534] font-almarai sm:text-base"><?php echo esc_html($testimonial["name"]); ?></h4>
+                  <span class="mt-1 block text-xs font-bold text-slate-400"><?php echo esc_html($testimonial["country"]); ?></span>
+                  <div class="mt-1 flex gap-0.5 text-istiqrar-yellow">
+                    <?php for ($star = 0; $star < 5; $star++) : ?>
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.93 5.94 6.56.95-4.75 4.63 1.12 6.54L12 17.48l-5.86 3.08 1.12-6.54-4.75-4.63 6.56-.95L12 2.5Z"/></svg>
+                    <?php endfor; ?>
+                  </div>
                 </div>
               </div>
-                            <div class="text-right">
-                <h4 class="text-sm font-bold text-[#166534] font-almarai sm:text-base"><?php echo esc_html(
-                  $testimonial["name"],
-                ); ?></h4>
-                <span class="mt-1 block text-[10px] font-bold text-slate-400 sm:text-xs"><?php echo esc_html(
-                  $testimonial["country"],
-                ); ?></span>
-              </div>
-            </div>
-          </article>
-        <?php endforeach; ?>
+            </article>
+          <?php endforeach; ?>
+        </div>
+
+        <!-- Mobile Navigation + Dots -->
+        <div class="mt-6 flex items-center justify-center gap-4">
+          <button class="grid h-10 w-10 place-items-center rounded-full bg-istiqrar-green text-white shadow transition hover:bg-istiqrar-greenDark lg:hidden" type="button" data-review-prev aria-label="<?php esc_attr_e('الرأي السابق', 'istiqrar'); ?>">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="flex items-center gap-2" data-review-dots>
+            <?php foreach ($testimonials as $index => $testimonial) : ?>
+              <button class="h-2.5 rounded-full transition-all duration-300 <?php echo $index === 0 ? 'bg-istiqrar-green w-6' : 'bg-slate-300 w-2.5'; ?>" type="button" data-review-dot="<?php echo esc_attr($index); ?>" aria-label="<?php printf(esc_attr__('الرأي %d', 'istiqrar'), $index + 1); ?>"></button>
+            <?php endforeach; ?>
+          </div>
+          <button class="grid h-10 w-10 place-items-center rounded-full bg-istiqrar-green text-white shadow transition hover:bg-istiqrar-greenDark lg:hidden" type="button" data-review-next aria-label="<?php esc_attr_e('الرأي التالي', 'istiqrar'); ?>">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>

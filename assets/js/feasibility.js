@@ -77,12 +77,25 @@
   const initTestimonials = () => {
     document.querySelectorAll("[data-testimonials]").forEach((widget) => {
       const slides = [...widget.querySelectorAll("[data-review-slide]")];
-      const previous = widget.querySelector("[data-review-prev]");
-      const next = widget.querySelector("[data-review-next]");
+      const previousButtons = [...widget.querySelectorAll("[data-review-prev]")];
+      const nextButtons = [...widget.querySelectorAll("[data-review-next]")];
+      const dots = [...widget.querySelectorAll("[data-review-dot]")];
       let activeIndex = 0;
       let switching = false;
 
-      if (slides.length < 2 || !previous || !next) return;
+      if (slides.length < 2) return;
+
+      const updateDots = (nextIndex) => {
+        dots.forEach((dot, idx) => {
+          if (idx === nextIndex) {
+            dot.classList.remove("bg-slate-300", "w-2.5");
+            dot.classList.add("bg-istiqrar-green", "w-6");
+          } else {
+            dot.classList.remove("bg-istiqrar-green", "w-6");
+            dot.classList.add("bg-slate-300", "w-2.5");
+          }
+        });
+      };
 
       const showSlide = (nextIndex, direction) => {
         if (switching || nextIndex === activeIndex) return;
@@ -90,54 +103,65 @@
 
         const currentSlide = slides[activeIndex];
         const nextSlide = slides[nextIndex];
-        currentSlide.classList.add(
-          direction > 0 ? "is-leaving-left" : "is-leaving-right",
-        );
+
+        updateDots(nextIndex);
+
+        // Prepare next slide (unhide it and place it at initial offscreen position)
+        nextSlide.classList.remove("hidden");
+        nextSlide.setAttribute("aria-hidden", "false");
+        
+        const enterClass = direction > 0 ? "is-entering-right" : "is-entering-left";
+        nextSlide.classList.add(enterClass);
+
+        // Force browser layout calculation (reflow)
+        nextSlide.offsetHeight;
+
+        // Transition current slide out
+        const leaveClass = direction > 0 ? "is-leaving-left" : "is-leaving-right";
+        currentSlide.classList.add(leaveClass);
+        currentSlide.setAttribute("aria-hidden", "true");
+
+        // Transition next slide in by removing its initial entry offset class
+        nextSlide.classList.remove(enterClass);
 
         window.setTimeout(
           () => {
-            currentSlide.hidden = true;
             currentSlide.classList.add("hidden");
-            currentSlide.classList.remove(
-              "is-leaving-left",
-              "is-leaving-right",
-            );
-            currentSlide.setAttribute("aria-hidden", "true");
-
-            nextSlide.hidden = false;
-            nextSlide.classList.remove("hidden");
-            nextSlide.classList.add(
-              direction > 0 ? "is-entering-right" : "is-entering-left",
-            );
-            nextSlide.setAttribute("aria-hidden", "false");
-
-            requestAnimationFrame(() => {
-              nextSlide.classList.remove(
-                "is-entering-right",
-                "is-entering-left",
-              );
-            });
-
+            currentSlide.classList.remove(leaveClass);
             activeIndex = nextIndex;
+
             window.setTimeout(
               () => {
                 switching = false;
               },
-              reducedMotion ? 0 : 260,
+              reducedMotion ? 0 : 50,
             );
           },
-          reducedMotion ? 0 : 180,
+          reducedMotion ? 0 : 400, // 400ms transition duration
         );
       };
 
-      previous.addEventListener("click", () => {
-        const nextIndex = (activeIndex - 1 + slides.length) % slides.length;
-        showSlide(nextIndex, -1);
+      previousButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextIndex = (activeIndex - 1 + slides.length) % slides.length;
+          showSlide(nextIndex, -1);
+        });
       });
 
-      next.addEventListener("click", () => {
-        const nextIndex = (activeIndex + 1) % slides.length;
-        showSlide(nextIndex, 1);
+      nextButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextIndex = (activeIndex + 1) % slides.length;
+          showSlide(nextIndex, 1);
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const nextIndex = parseInt(dot.dataset.reviewDot, 10);
+          if (isNaN(nextIndex)) return;
+          const direction = nextIndex > activeIndex ? 1 : -1;
+          showSlide(nextIndex, direction);
+        });
       });
     });
   };

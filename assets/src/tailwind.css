@@ -523,28 +523,28 @@
 
   .feasibility-review-slide {
     transition:
-      opacity 0.18s ease,
-      transform 0.22s ease;
+      opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+      transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   }
 
   .feasibility-review-slide.is-leaving-left {
     opacity: 0;
-    transform: translateX(-18px);
+    transform: translateX(-100%);
   }
 
   .feasibility-review-slide.is-leaving-right {
     opacity: 0;
-    transform: translateX(18px);
+    transform: translateX(100%);
   }
 
   .feasibility-review-slide.is-entering-left {
     opacity: 0;
-    transform: translateX(-18px);
+    transform: translateX(-100%);
   }
 
   .feasibility-review-slide.is-entering-right {
     opacity: 0;
-    transform: translateX(18px);
+    transform: translateX(100%);
   }
 
   .feasibility-card-enter {
