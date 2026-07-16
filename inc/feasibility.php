@@ -31,45 +31,94 @@ function istiqrar_feasibility_prepare_content($content) {
     $index = 0;
     $rendered_content = apply_filters('the_content', $content);
 
-    $rendered_content = preg_replace_callback(
-        '/<h([2-4])([^>]*)>(.*?)<\/h\1>/is',
-        static function($matches) use (&$headings, &$index) {
-            $index++;
-            $level = absint($matches[1]);
-            $attributes = $matches[2];
-            $label = trim(wp_strip_all_tags($matches[3]));
-            $id = 'study-section-' . $index;
+    // Check if the content has H2, H3, or H4 headings
+    $has_headings = (bool) preg_match('/<h[2-4][^>]*>/i', $rendered_content);
 
-            if (preg_match('/\sid=(["\'])(.*?)\1/i', $attributes, $id_match)) {
-                $id = sanitize_html_class($id_match[2], $id);
-            } else {
-                $attributes .= ' id="' . esc_attr($id) . '"';
-            }
+    if ($has_headings) {
+        $rendered_content = preg_replace_callback(
+            '/<h([2-4])([^>]*)>(.*?)<\/h\1>/is',
+            static function($matches) use (&$headings, &$index) {
+                $index++;
+                $level = absint($matches[1]);
+                $attributes = $matches[2];
+                $label = trim(wp_strip_all_tags($matches[3]));
+                $id = 'study-section-' . $index;
 
-            if (preg_match('/\sclass=(["\'])(.*?)\1/i', $attributes, $class_match)) {
-                $classes = trim($class_match[2] . ' scroll-mt-36');
-                $attributes = preg_replace(
-                    '/\sclass=(["\'])(.*?)\1/i',
-                    ' class="' . esc_attr($classes) . '"',
-                    $attributes,
-                    1
-                );
-            } else {
-                $attributes .= ' class="scroll-mt-36"';
-            }
+                if (preg_match('/\sid=(["\'])(.*?)\1/i', $attributes, $id_match)) {
+                    $id = sanitize_html_class($id_match[2], $id);
+                } else {
+                    $attributes .= ' id="' . esc_attr($id) . '"';
+                }
 
-            if ($label) {
-                $headings[] = [
-                    'id'    => $id,
-                    'label' => $label,
-                    'level' => $level,
-                ];
-            }
+                if (preg_match('/\sclass=(["\'])(.*?)\1/i', $attributes, $class_match)) {
+                    $classes = trim($class_match[2] . ' scroll-mt-36');
+                    $attributes = preg_replace(
+                        '/\sclass=(["\'])(.*?)\1/i',
+                        ' class="' . esc_attr($classes) . '"',
+                        $attributes,
+                        1
+                    );
+                } else {
+                    $attributes .= ' class="scroll-mt-36"';
+                }
 
-            return '<h' . $level . $attributes . '>' . $matches[3] . '</h' . $level . '>';
-        },
-        $rendered_content
-    );
+                if ($label) {
+                    $headings[] = [
+                        'id'    => $id,
+                        'label' => $label,
+                        'level' => $level,
+                    ];
+                }
+
+                return '<h' . $level . $attributes . '>' . $matches[3] . '</h' . $level . '>';
+            },
+            $rendered_content
+        );
+    } else {
+        // Fallback: If no headings are present, parse list items (<li>) as the article's points
+        $rendered_content = preg_replace_callback(
+            '/<li([^>]*)>(.*?)<\/li>/is',
+            static function($matches) use (&$headings, &$index) {
+                $index++;
+                $attributes = $matches[1];
+                $content_inside = $matches[2];
+                $label = trim(wp_strip_all_tags($content_inside));
+                $id = 'study-section-' . $index;
+
+                // Only include list items that have a substantial text label (more than 3 characters)
+                if (mb_strlen($label) > 3) {
+                    if (preg_match('/\sid=(["\'])(.*?)\1/i', $attributes, $id_match)) {
+                        $id = sanitize_html_class($id_match[2], $id);
+                    } else {
+                        $attributes .= ' id="' . esc_attr($id) . '"';
+                    }
+
+                    if (preg_match('/\sclass=(["\'])(.*?)\1/i', $attributes, $class_match)) {
+                        $classes = trim($class_match[2] . ' scroll-mt-36');
+                        $attributes = preg_replace(
+                            '/\sclass=(["\'])(.*?)\1/i',
+                            ' class="' . esc_attr($classes) . '"',
+                            $attributes,
+                            1
+                        );
+                    } else {
+                        $attributes .= ' class="scroll-mt-36"';
+                    }
+
+                    $headings[] = [
+                        'id'    => $id,
+                        'label' => $label,
+                        'level' => 3, // Treat as level 3 for styling
+                    ];
+
+                    return '<li' . $attributes . '>' . $content_inside . '</li>';
+                }
+
+                return $matches[0];
+            },
+            $rendered_content
+        );
+    }
 
     return [
         'content'  => $rendered_content,
@@ -96,7 +145,7 @@ function istiqrar_feasibility_toc_widget($headings) {
                         <?php foreach ($headings as $heading) : ?>
                             <li>
                                 <a
-                                    class="group flex items-start gap-3 leading-7 text-istiqrar-ink transition hover:text-istiqrar-green <?php echo 2 < $heading['level'] ? 'pr-4 text-sm' : 'text-base'; ?>"
+                                    class="group flex items-start gap-3 text-istiqrar-ink transition hover:text-istiqrar-green"
                                     href="#<?php echo esc_attr($heading['id']); ?>"
                                     data-toc-link
                                 >
@@ -463,7 +512,7 @@ function istiqrar_feasibility_default_sidebar($toc_headings = []) {
                 <img src="<?php echo esc_url(ISTIQRAR_URI . '/assets/images/decover.png'); ?>" alt="" loading="lazy" decoding="async">
             </div>
             <p class="text-lg sm:text-xl leading-8 text-white"><?php esc_html_e('أدخل فكرة مشروعك واكتشف مدى جدواه قبل أن تستثمر.', 'istiqrar'); ?></p>
-            <a class="mt-6 inline-flex rounded bg-white px-6 py-3 font-bold text-istiqrar-green hover:bg-istiqrar-greenPale" href="<?php echo esc_url($contact_url); ?>">
+            <a class="mt-6 inline-flex rounded bg-white px-6 py-3 font-bold text-istiqrar-green hover:bg-istiqrar-greenPale" href="tel:">
                 <?php esc_html_e('اطلب تقييمًا مبدئيًا', 'istiqrar'); ?>
             </a>
         </div>
@@ -526,7 +575,7 @@ function istiqrar_feasibility_sidebar($toc_headings = []) {
     ?>
     <aside class="min-w-0 space-y-5" aria-label="<?php esc_attr_e('شريط دراسات الجدوى', 'istiqrar'); ?>">
         <?php if (is_active_sidebar('sidebar-feasibility')) : ?>
-            <?php if (is_singular('feasibility-study') && $toc_headings) : ?>
+            <?php if ((is_singular('feasibility-study') || is_singular('post')) && $toc_headings) : ?>
                 <?php
                 ob_start();
                 dynamic_sidebar('sidebar-feasibility');

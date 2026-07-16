@@ -15,6 +15,23 @@ $social_links = [
 $primary_menu       = wp_get_nav_menu_object('القائمه الرئيسية') ?: wp_get_nav_menu_object('القائمة الرئيسية');
 $primary_menu_items = $primary_menu ? wp_get_nav_menu_items($primary_menu->term_id) : [];
 
+$menu_tree = [];
+if ($primary_menu_items) {
+    $menu_by_id = [];
+    foreach ($primary_menu_items as $item) {
+        $item->children = [];
+        $menu_by_id[$item->ID] = $item;
+    }
+    foreach ($primary_menu_items as $item) {
+        $parent_id = $item->menu_item_parent;
+        if ($parent_id && $parent_id !== '0' && isset($menu_by_id[$parent_id])) {
+            $menu_by_id[$parent_id]->children[] = $item;
+        } else {
+            $menu_tree[] = $item;
+        }
+    }
+}
+
 $is_feasibility_archive_context = is_post_type_archive('feasibility-study') || is_tax('feasibility-category');
 ?>
 <!doctype html>
@@ -68,15 +85,38 @@ $is_feasibility_archive_context = is_post_type_archive('feasibility-study') || i
           <?php istiqrar_logo('w-24 lg:w-[6.5rem] h-full'); ?>
         </a>
 
-        <?php if ($primary_menu_items): ?>
-          <ul class="hidden items-center gap-9 text-[15px] font-bold text-istiqrar-green lg:flex">
-            <?php foreach ($primary_menu_items as $item): ?>
-              <li>
-                <a class="transition hover:text-istiqrar-greenDark"
-                   href="<?php echo esc_url($item->url); ?>">
-                  <?php echo esc_html($item->title); ?>
-                </a>
-              </li>
+        <?php if (!empty($menu_tree)): ?>
+          <ul class="hidden items-center gap-9 text-base font-bold text-istiqrar-green lg:flex">
+            <?php foreach ($menu_tree as $item): ?>
+              <?php if (empty($item->children)): ?>
+                <li>
+                  <a class="transition hover:text-istiqrar-greenDark"
+                     href="<?php echo esc_url($item->url); ?>">
+                    <?php echo esc_html($item->title); ?>
+                  </a>
+                </li>
+              <?php else: ?>
+                <li class="relative group py-2">
+                  <a class="flex items-center gap-1 transition hover:text-istiqrar-greenDark"
+                     href="<?php echo esc_url($item->url); ?>">
+                    <?php echo esc_html($item->title); ?>
+                    <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </a>
+                  <!-- Submenu Dropdown -->
+                  <ul class="absolute right-0 top-full mt-2 w-56 rounded-xl border border-slate-100 bg-white p-2 shadow-card invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-50">
+                    <?php foreach ($item->children as $child) : ?>
+                      <li>
+                        <a class="block rounded-lg px-4 py-2.5 text-base font-bold text-slate-700 hover:bg-istiqrar-greenPale hover:text-istiqrar-green transition duration-200"
+                           href="<?php echo esc_url($child->url); ?>">
+                          <?php echo esc_html($child->title); ?>
+                        </a>
+                      </li>
+                    <?php endforeach; ?>
+                  </ul>
+                </li>
+              <?php endif; ?>
             <?php endforeach; ?>
           </ul>
         <?php endif; ?>
@@ -127,17 +167,46 @@ $is_feasibility_archive_context = is_post_type_archive('feasibility-study') || i
       </button>
     </div>
 
-    <nav class="flex-1">
+    <nav class="flex-1 overflow-y-auto pr-1">
       <ul class="space-y-3 text-right">
-        <?php foreach ($primary_menu_items as $index => $item): ?>
-          <li>
-            <a data-mobile-link
-               class="block rounded-2xl px-5 py-4 text-lg font-bold transition <?php echo $index === 0 ? 'bg-white text-istiqrar-green' : 'text-white/90 hover:bg-white/10 hover:text-white'; ?>"
-               href="<?php echo esc_url($item->url); ?>">
-              <?php echo esc_html($item->title); ?>
-            </a>
-          </li>
-        <?php endforeach; ?>
+        <?php if (!empty($menu_tree)): ?>
+          <?php foreach ($menu_tree as $index => $item): ?>
+            <?php if (empty($item->children)): ?>
+              <li>
+                <a data-mobile-link
+                   class="block rounded-2xl px-5 py-4 text-lg font-bold transition <?php echo $index === 0 ? 'bg-white text-istiqrar-green' : 'text-white/90 hover:bg-white/10 hover:text-white'; ?>"
+                   href="<?php echo esc_url($item->url); ?>">
+                  <?php echo esc_html($item->title); ?>
+                </a>
+              </li>
+            <?php else: ?>
+              <li class="mobile-menu-item-with-children">
+                <div class="flex items-center justify-between rounded-2xl px-5 py-4 transition text-white/90 hover:bg-white/10 hover:text-white">
+                  <a class="parent-link text-lg font-bold flex-1" href="<?php echo esc_url($item->url); ?>">
+                    <?php echo esc_html($item->title); ?>
+                  </a>
+                  <button type="button" class="submenu-toggle p-2 -m-2 focus:outline-none" aria-expanded="false" aria-label="<?php esc_attr_e('فتح القائمة الفرعية', 'istiqrar'); ?>">
+                    <svg class="h-5 w-5 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                </div>
+                <!-- Mobile Submenu -->
+                <ul class="submenu-list hidden pr-6 pl-4 space-y-2 mt-1 transition-all duration-300">
+                  <?php foreach ($item->children as $child) : ?>
+                    <li>
+                      <a data-mobile-link
+                         class="block rounded-xl px-4 py-3 text-base font-bold text-white/80 hover:bg-white/10 hover:text-white transition duration-200"
+                         href="<?php echo esc_url($child->url); ?>">
+                        <?php echo esc_html($child->title); ?>
+                      </a>
+                    </li>
+                  <?php endforeach; ?>
+                </ul>
+              </li>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        <?php endif; ?>
       </ul>
     </nav>
 

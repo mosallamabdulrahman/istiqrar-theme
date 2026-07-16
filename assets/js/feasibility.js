@@ -77,7 +77,9 @@
   const initTestimonials = () => {
     document.querySelectorAll("[data-testimonials]").forEach((widget) => {
       const slides = [...widget.querySelectorAll("[data-review-slide]")];
-      const previousButtons = [...widget.querySelectorAll("[data-review-prev]")];
+      const previousButtons = [
+        ...widget.querySelectorAll("[data-review-prev]"),
+      ];
       const nextButtons = [...widget.querySelectorAll("[data-review-next]")];
       const dots = [...widget.querySelectorAll("[data-review-dot]")];
       let activeIndex = 0;
@@ -109,15 +111,17 @@
         // Prepare next slide (unhide it and place it at initial offscreen position)
         nextSlide.classList.remove("hidden");
         nextSlide.setAttribute("aria-hidden", "false");
-        
-        const enterClass = direction > 0 ? "is-entering-right" : "is-entering-left";
+
+        const enterClass =
+          direction > 0 ? "is-entering-right" : "is-entering-left";
         nextSlide.classList.add(enterClass);
 
         // Force browser layout calculation (reflow)
         nextSlide.offsetHeight;
 
         // Transition current slide out
-        const leaveClass = direction > 0 ? "is-leaving-left" : "is-leaving-right";
+        const leaveClass =
+          direction > 0 ? "is-leaving-left" : "is-leaving-right";
         currentSlide.classList.add(leaveClass);
         currentSlide.setAttribute("aria-hidden", "true");
 
@@ -175,7 +179,9 @@
     const chevron = widget.querySelector("[data-toc-chevron]");
     const links = [...widget.querySelectorAll("[data-toc-link]")];
     const scrollToTarget = (target, behavior = "smooth") => {
-      const headerOffset = 132;
+      const header = document.getElementById("site-header");
+      const headerHeight = header ? header.offsetHeight : 80;
+      const headerOffset = headerHeight;
       const targetTop =
         target.getBoundingClientRect().top + window.scrollY - headerOffset;
 

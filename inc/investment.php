@@ -60,6 +60,30 @@ function istiqrar_register_investment_taxonomy() {
 }
 add_action('init', 'istiqrar_register_investment_taxonomy');
 
+/**
+ * Seed investment sectors if they do not exist
+ */
+function istiqrar_seed_investment_sectors() {
+    if (!taxonomy_exists('investment-sector')) {
+        return;
+    }
+
+    $sectors = [
+        __('القطاع الرقمي', 'istiqrar'),
+        __('القطاع التجاري', 'istiqrar'),
+        __('القطاع الترفيهي', 'istiqrar'),
+        __('القطاع الطبي', 'istiqrar'),
+        __('القطاع العام', 'istiqrar'),
+    ];
+
+    foreach ($sectors as $sector) {
+        if (!term_exists($sector, 'investment-sector')) {
+            wp_insert_term($sector, 'investment-sector');
+        }
+    }
+}
+add_action('init', 'istiqrar_seed_investment_sectors', 15);
+
 /* ════════════════════════════════
    META BOXES
    ════════════════════════════════ */

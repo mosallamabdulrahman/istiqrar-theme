@@ -50,22 +50,49 @@ $certificates = [
       <div class="min-w-0">
         <h3 class="bs-footer-title">روابط هامة</h3>
         <ul class="mt-8 space-y-4 text-lg font-bold text-white/85">
-        <?php foreach ($important_links as $name => $url) : ?>
-            <li>
-                <a class="hover:text-istiqrar-greenLight text-[17px] font-semibold" href="<?php echo esc_url($url); ?>">
-                    <?php echo esc_html($name); ?>
+          <?php
+          $important_menu_items = [];
+          $locations = get_nav_menu_locations();
+          if (isset($locations['footer-important'])) {
+              $important_menu_items = wp_get_nav_menu_items($locations['footer-important']);
+          }
+          if (empty($important_menu_items) || is_wp_error($important_menu_items)) {
+              $important_menu_items = wp_get_nav_menu_items('روابط هامة');
+          }
+          if (!empty($important_menu_items) && !is_wp_error($important_menu_items)) :
+            foreach ($important_menu_items as $item) : ?>
+              <li>
+                <a class="hover:text-istiqrar-greenLight text-[17px] font-semibold" href="<?php echo esc_url($item->url); ?>">
+                  <?php echo esc_html($item->title); ?>
                 </a>
-            </li>
-        <?php endforeach; ?>
+              </li>
+            <?php endforeach;
+          endif;
+          ?>
         </ul>
       </div>
+
       <div class="min-w-0">
         <h3 class="bs-footer-title">عن استقرار</h3>
         <ul class="mt-8 space-y-4 text-lg font-bold text-white/85">
-          <li><a class="hover:text-istiqrar-greenLight text-[17px] font-semibold"  href="/تواصل-معنا/">انضم إلى الوكلاء والفرنشايز</a></li>
-          <li><a class="hover:text-istiqrar-greenLight text-[17px] font-semibold"  href="/تواصل-معنا/">انضم إلى فريقنا</a></li>
-          <li><a class="hover:text-istiqrar-greenLight text-[17px] font-semibold"  href="#">الشروط و الأحكام</a></li>
-          <li><a class="hover:text-istiqrar-greenLight text-[17px] font-semibold"  href="/سياسة-الخصوصية/">سياسة الخصوصية</a></li>
+          <?php
+          $about_menu_items = [];
+          if (isset($locations['footer-about'])) {
+              $about_menu_items = wp_get_nav_menu_items($locations['footer-about']);
+          }
+          if (empty($about_menu_items) || is_wp_error($about_menu_items)) {
+              $about_menu_items = wp_get_nav_menu_items('عن استقرار');
+          }
+          if (!empty($about_menu_items) && !is_wp_error($about_menu_items)) :
+            foreach ($about_menu_items as $item) : ?>
+              <li>
+                <a class="hover:text-istiqrar-greenLight text-[17px] font-semibold" href="<?php echo esc_url($item->url); ?>">
+                  <?php echo esc_html($item->title); ?>
+                </a>
+              </li>
+            <?php endforeach;
+          endif;
+          ?>
         </ul>
       </div>
       <div class="min-w-0 sm:max-w-xs">
@@ -176,7 +203,7 @@ $certificates = [
     </button>
     
     <div class="flex justify-end items-center gap-1.5 mb-1">
-      <span class="text-xs font-bold text-slate-800">ساهر</span>
+      <span class="text-base font-bold text-slate-800">ساهر</span>
       <span class="inline-block h-2.5 w-2.5 rounded-full bg-blue-500 animate-pulse"></span>
     </div>
     <p class="text-[13px] leading-relaxed text-slate-700 font-semibold mb-3 text-right">

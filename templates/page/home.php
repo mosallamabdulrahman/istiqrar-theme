@@ -56,7 +56,8 @@ if (!is_array($services_data) || empty($services_data)) {
             "title"   => $item['title'] ?? '',
             "desc"    => $item['desc'] ?? '',
             "icon"    => !empty($item['icon']) ? $item['icon'] : 'chart',
-            "bullets" => $bullets_array
+            "bullets" => $bullets_array,
+            "link"    => $item['link'] ?? ''
         ];
     }
 }
@@ -148,7 +149,7 @@ $about_image_url = get_theme_mod(
   <section class="bs-hero-pattern hero-section relative overflow-hidden bg-istiqrar-green">
     <div class="pointer-events-none absolute right-12 top-16 lg:top-4 h-24 w-24 rotate-45 rounded-2xl border-8 border-white/5"></div>
     <div class="bs-container flex min-w-0 items-center justify-between gap-5 max-900:flex-col max-900:items-start">
-      <div class="min-w-0 lg:text-right px-8 max-900:text-right max-900:px-4">
+      <div class="min-w-0 lg:text-right  max-900:text-right pl-12 pr-2 max-900:px-4">
         <span class="mb-3 sm:mb-6 inline-flex rounded-full bg-white/80 px-6 py-2 text-sm font-bold text-istiqrar-green"><?php echo esc_html(
           get_theme_mod("istiqrar_hero_badge", "الخبير الأول في دراسات الجدوى"),
         ); ?></span>
@@ -201,7 +202,7 @@ $about_image_url = get_theme_mod(
       </div>
 
       <div class="min-w-0 max-900:w-full max-900:px-4">
-        <form data-ajax-form data-form-name="نموذج التواصل - الصفحة الرئيسية" class="relative w-full max-w-[450px] overflow-hidden rounded-[40px] bg-white p-5 shadow-2xl sm:p-8 lg:p-10" novalidate>
+        <form data-ajax-form data-form-name="نموذج التواصل - الصفحة الرئيسية" class="relative w-full max-w-[600px] overflow-hidden rounded-[40px] bg-white p-5 shadow-2xl sm:p-8 lg:p-10" novalidate>
           <input type="hidden" name="action" value="istiqrar_consultation">
           <?php istiqrar_forms_honeypot_field(); ?>
           <div class="absolute -left-10 -top-10 h-36 w-36 rounded-full bg-[#E8EFFE]/60"></div>
@@ -288,9 +289,11 @@ $about_image_url = get_theme_mod(
               <?php endforeach; ?>
             </ul>
 
-            <a href="<?php echo esc_url(
-              home_url("/contact/"),
-            ); ?>" class="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-md bg-istiqrar-green px-6 py-3.5 text-base font-bold text-white transition-all duration-300 hover:bg-istiqrar-greenDark">
+            <?php
+            $raw_link = !empty($service['link']) ? trim($service['link']) : '/تواصل-معنا/';
+            $btn_url = (0 === strpos($raw_link, '/')) ? home_url($raw_link) : $raw_link;
+            ?>
+            <a href="<?php echo esc_url($btn_url); ?>" class="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-md bg-istiqrar-green px-6 py-3.5 text-base font-bold text-white transition-all duration-300 hover:bg-istiqrar-greenDark">
               <span>اطلب الخدمة</span>
               <?php istiqrar_svg("arrow", "h-5 w-5"); ?>
             </a>
@@ -914,9 +917,9 @@ $about_image_url = get_theme_mod(
           "line_class" => "mx-auto mt-4 h-1 w-16 rounded bg-istiqrar-green",
         ],
       ); ?>
-      <div class="mt-12 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-6">
+      <div class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">
         <?php foreach ($partners as $logo): ?>
-          <div class="grid place-items-center rounded-2xl bg-white px-4 shadow-sm hover:shadow-md transition-all duration-500 ease-out transform hover:-translate-y-[7px]">
+          <div class="grid place-items-center rounded-2xl bg-white p-4 shadow-sm hover:shadow-md transition-all duration-500 ease-out transform hover:-translate-y-[7px]">
             <img class="w-full object-contain" src="<?php echo esc_url(
               $logo[1],
             ); ?>" alt="<?php echo esc_attr(

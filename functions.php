@@ -47,9 +47,10 @@ function istiqrar_setup() {
     add_image_size('istiqrar-hero',   1920, 800, true);
     add_image_size('istiqrar-square',  300, 300, true);
     register_nav_menus([
-        'primary-ar' => __('القائمة الرئيسية – عربي', 'istiqrar'),
-        'footer-col1'=> __('تذييل – روابط سريعة',       'istiqrar'),
-        'footer-col2'=> __('تذييل – الخدمات',           'istiqrar'),
+        'primary-ar'      => __('القائمة الرئيسية – عربي', 'istiqrar'),
+        'footer-col1'      => __('تذييل – روابط سريعة',       'istiqrar'),
+        'footer-important' => __('تذييل – روابط هامة',         'istiqrar'),
+        'footer-about'     => __('تذييل – عن استقرار',         'istiqrar'),
     ]);
 }
 add_action('after_setup_theme', 'istiqrar_setup');

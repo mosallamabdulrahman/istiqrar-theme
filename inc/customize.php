@@ -54,7 +54,7 @@ function istiqrar_customizer_sanitize_partners($value) {
 }
 
 function istiqrar_customizer_sanitize_home_services($value) {
-    return istiqrar_customizer_sanitize_json_rows($value, ['title' => 'text', 'desc' => 'textarea', 'icon' => 'text', 'bullets' => 'textarea']);
+    return istiqrar_customizer_sanitize_json_rows($value, ['title' => 'text', 'desc' => 'textarea', 'icon' => 'text', 'bullets' => 'textarea', 'link' => 'text']);
 }
 
 function istiqrar_customizer_sanitize_contact_services($value) {
@@ -428,6 +428,11 @@ function istiqrar_customizer($wp_customize) {
                 'key'   => 'bullets',
                 'label' => __('نقاط الخدمة (كل نقطة في سطر)', 'istiqrar'),
                 'type'  => 'textarea'
+            ],
+            [
+                'key'   => 'link',
+                'label' => __('رابط الزر (اطلب الخدمة)', 'istiqrar'),
+                'type'  => 'text'
             ],
         ],
     ]));

@@ -569,7 +569,7 @@
   }
 
   .feasibility-content {
-    @apply w-full text-sm leading-8 text-slate-700 lg:w-[90%];
+    @apply w-full text-[15px] font-medium text-istiqrar-ink lg:w-[90%];
   }
 
   .feasibility-content > * + * {

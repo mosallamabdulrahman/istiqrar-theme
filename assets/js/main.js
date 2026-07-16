@@ -113,6 +113,46 @@
     });
   };
 
+  /* Mobile menu submenu accordion logic */
+  const initMobileSubmenus = () => {
+    const submenus = $$(".mobile-menu-item-with-children");
+    submenus.forEach((item) => {
+      const toggleBtn = $(".submenu-toggle", item);
+      const parentLink = $(".parent-link", item);
+      const submenuList = $(".submenu-list", item);
+      const arrow = $(".submenu-toggle svg", item);
+
+      if (!toggleBtn || !submenuList || !arrow) return;
+
+      const toggleSubmenu = () => {
+        const isHidden = submenuList.classList.contains("hidden");
+        if (isHidden) {
+          submenuList.classList.remove("hidden");
+          arrow.classList.add("rotate-180");
+          toggleBtn.setAttribute("aria-expanded", "true");
+        } else {
+          submenuList.classList.add("hidden");
+          arrow.classList.remove("rotate-180");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
+      };
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleSubmenu();
+      });
+
+      if (parentLink && (parentLink.getAttribute("href") === "#" || parentLink.getAttribute("href") === "")) {
+        parentLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleSubmenu();
+        });
+      }
+    });
+  };
+
   /* ------------------------------------------------------------------ */
   /* 2. Sticky Header (Zero-Lag Performance)                           */
   /* ------------------------------------------------------------------ */
@@ -772,9 +812,7 @@
 
       if (step === 1 && formWrap && inputWrap) {
         window.setTimeout(() => {
-          addMessage(
-            "شرفنا ببيانات حضرتك وسنتواصل معك سريعاً. يرجى إدخال البيانات التالية:",
-          );
+          addMessage("حياك الله ضع رقم جوالك ومعلومات مشروعك وراح نتواصل معك​");
 
           inputWrap.classList.add("opacity-0", "scale-95");
           window.setTimeout(() => {
@@ -820,6 +858,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
+    initMobileSubmenus();
     initStickyHeader();
     initMotion();
     initAjaxForms();
